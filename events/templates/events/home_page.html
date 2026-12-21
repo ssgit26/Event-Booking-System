@@ -69,7 +69,7 @@
 
     {% if user.is_authenticated %}
         <p>Welcome, {{ user.username }}!</p>
-        <a class="logout" href="{% url 'logout' %}">Logout</a>
+       <a class="logout" href="{% url 'user_logout' %}">Logout</a>
     {% endif %}
 </header>
 

@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            display: inline-block;
+            background: white;
+            padding: 25px;
+            margin: 15px;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px #0002;
+        }
+
+        a {
+            display: inline-block;
+            background: #243b55;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+    <h2>Welcome, {{ request.user.username }}!</h2>
+
+    <div class="card">
+        <h3>Manage Events</h3>
+        <p>Add and manage events.</p>
+        <a href="#">Manage</a>
+    </div>
+
+    <div class="card">
+        <h3>Manage Categories</h3>
+        <p>Add and manage categories.</p>
+        <a href="#">Manage</a>
+    </div>
+
+    <div class="card">
+        <h3>Manage Tickets</h3>
+        <p>Manage ticket types and availability.</p>
+        <a href="#">Manage</a>
+    </div>
+
+    <div class="card">
+        <h3>View Bookings</h3>
+        <p>View customer bookings.</p>
+        <a href="#">View</a>
+    </div>
+
+    <br><br>
+<a class="logout" href="{% url 'user_logout' %}">Logout</a>
+
+</div>
+</body>
+</html>p

@@ -1,7 +1,6 @@
-
+from django.contrib.auth import authenticate,login, logout
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from .models import Event, TicketType, Booking, BookingTicket, EventCategory
@@ -24,6 +23,26 @@ def home(request):
         'categories': categories,
         'events': events
     })
+
+def role_selection(request):
+    if request.user.is_authenticated:
+        if request.user.is_staff:
+            return redirect('admin_dashboard')
+        return redirect('home')
+
+    return render(request, 'events/role_selection.html')
+@login_required
+def admin_dashboard(request):
+    if not request.user.is_staff:
+        return redirect('home')
+
+    return render(request, 'events/admin_dashboard.html')
+
+
+def user_logout(request):
+    logout(request)
+    return redirect('role_selection')
+
 @login_required
 def category_events(request, category_id):
     category = get_object_or_404(EventCategory, id=category_id)
@@ -121,4 +140,32 @@ def register(request):
 
     return render(request, 'registration/register.html', {
         'form': form
+    })
+def role_login(request, role):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            if role == 'admin' and user.is_staff:
+                login(request, user)
+                return redirect('admin_dashboard')
+
+            elif role == 'user' and not user.is_staff:
+                login(request, user)
+                return redirect('home')
+
+        return render(request, 'registration/login.html', {
+            'role': role,
+            'error': 'Invalid username or password, or incorrect role.'
+        })
+
+    return render(request, 'registration/login.html', {
+        'role': role
     })

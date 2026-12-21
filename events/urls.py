@@ -3,22 +3,34 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # Homepage
-    path('', views.home, name='home'),
+    # Opening page
+    path('', views.role_selection, name='role_selection'),
 
-    # Event details
-    path('event/<int:event_id>/', views.event_detail, name='event_detail'),
-
-    # Events belonging to a category
+    # Shared login page - User and Admin
     path(
-        'category/<int:category_id>/',
-        views.category_events,
-        name='category_events'
+        'user-login/',
+        views.role_login,
+        {'role': 'user'},
+        name='user_login'
     ),
 
-    # User bookings
+    path(
+        'admin-login/',
+        views.role_login,
+        {'role': 'admin'},
+        name='admin_login'
+    ),
+
+    # Dashboards
+    path('user-dashboard/', views.home, name='home'),
+    path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
+
+    # Event functionality
+    path('category/<int:category_id>/', views.category_events, name='category_events'),
+    path('event/<int:event_id>/', views.event_detail, name='event_detail'),
     path('my-bookings/', views.my_bookings, name='my_bookings'),
 
-    # User registration
+    # Registration and logout
     path('register/', views.register, name='register'),
+    path('logout/', views.user_logout, name='user_logout'),
 ]

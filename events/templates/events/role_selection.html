@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Booking System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            width: 240px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #0002;
+        }
+
+        a {
+            display: inline-block;
+            background: #243b55;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Event Booking System</h1>
+    <h2>Welcome!</h2>
+    <p>Please select how you want to continue.</p>
+
+    <div class="options">
+
+        <div class="card">
+            <h2>User</h2>
+            <p>Explore events and book tickets.</p>
+            <a href="{% url 'user_login' %}">User Login</a>
+        </div>
+
+        <div class="card">
+            <h2>Admin</h2>
+            <p>Manage events, tickets and bookings.</p>
+            <a href="{% url 'admin_login' %}">Admin Login</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

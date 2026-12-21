@@ -128,3 +128,6 @@ MAILERS = {
     },
 }
 LOGIN_REDIRECT_URL = '/event/1'
+LOGIN_URL = 'user_login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'role_selection'
