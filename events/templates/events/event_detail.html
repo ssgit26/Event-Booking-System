@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ event.title }}</title>
+</head>
+<body>
+
+    <h1>{{ event.title }}</h1>
+
+    <p>{{ event.description }}</p>
+    <p>Venue: {{ event.venue }}</p>
+    <p>Date: {{ event.date }}</p>
+
+    <h2>Available Tickets</h2>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% for ticket in tickets %}
+
+        <h3>{{ ticket.name }}</h3>
+
+        <p>Price: ₹{{ ticket.price }}</p>
+
+        <p>Available: {{ ticket.available_quantity }}</p>
+
+        {% if ticket.available_quantity > 0 %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Number of tickets:</label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    min="0"
+                    max="{{ ticket.available_quantity }}"
+                    value="1"
+                    required
+                >
+
+                <input
+                    type="hidden"
+                    name="ticket_type_id"
+                    value="{{ ticket.id }}"
+                >
+
+                <button type="submit">Book Now</button>
+
+            </form>
+
+        {% else %}
+            <p>Sold Out</p>
+        {% endif %}
+
+        <hr>
+
+    {% empty %}
+
+        <p>No tickets available.</p>
+
+    {% endfor %}
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

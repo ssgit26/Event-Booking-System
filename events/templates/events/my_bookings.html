@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+</head>
+<body>
+
+    <h1>My Bookings</h1>
+
+    {% for booking in bookings %}
+
+        <hr>
+
+        <h2>Booking ID: {{ booking.booking_id }}</h2>
+
+        <p>Booked On: {{ booking.booked_at }}</p>
+
+        {% for item in booking.tickets.all %}
+
+            <h3>Event: {{ item.ticket_type.event.title }}</h3>
+
+            <p>Ticket Type: {{ item.ticket_type.name }}</p>
+
+            <p>Quantity: {{ item.quantity }}</p>
+
+            <p>Price per Ticket: ₹{{ item.price_at_booking }}</p>
+
+            <p>Total: ₹{{ item.price_at_booking|floatformat:2 }}</p>
+
+        {% endfor %}
+
+    {% empty %}
+
+        <p>You have not booked any events yet.</p>
+
+    {% endfor %}
+
+    <hr>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

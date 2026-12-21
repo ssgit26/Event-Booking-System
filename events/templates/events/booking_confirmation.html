@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmation</title>
+</head>
+<body>
+
+    <h1>Booking Successful!</h1>
+
+    <h2>Ticket Details</h2>
+
+    <p>Event: {{ ticket.event.title }}</p>
+
+    <p>Ticket Type: {{ ticket.name }}</p>
+
+    <p>Number of Tickets: {{ quantity }}</p>
+
+    <p>Price per Ticket: ₹{{ ticket.price }}</p>
+
+    <h3>Total Amount: ₹{{ total }}</h3>
+
+    <p>Booking ID: {{ booking.booking_id }}</p>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
