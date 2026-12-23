@@ -1,44 +1,21 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My Bookings</title>
-</head>
-<body>
-
-    <h1>My Bookings</h1>
-
+{% extends 'events/base.html' %}
+{% block title %}My Bookings | EventHub{% endblock %}
+{% block content %}
+<section class="page-shell dashboard">
+    <div class="dashboard-header"><div><span class="eyebrow">Account</span><h1>My bookings</h1></div><a class="btn btn-primary" href="{% url 'home' %}">Browse events</a></div>
     {% for booking in bookings %}
-
-        <hr>
-
-        <h2>Booking ID: {{ booking.booking_id }}</h2>
-
-        <p>Booked On: {{ booking.booked_at }}</p>
-
-        {% for item in booking.tickets.all %}
-
-            <h3>Event: {{ item.ticket_type.event.title }}</h3>
-
-            <p>Ticket Type: {{ item.ticket_type.name }}</p>
-
-            <p>Quantity: {{ item.quantity }}</p>
-
-            <p>Price per Ticket: ₹{{ item.price_at_booking }}</p>
-
-            <p>Total: ₹{{ item.price_at_booking|floatformat:2 }}</p>
-
-        {% endfor %}
-
+        <article class="panel" style="padding:22px;margin-bottom:18px">
+            <h2 style="font-size:1.1rem;overflow-wrap:anywhere">{{ booking.booking_id }}</h2>
+            <p>Booked {{ booking.booked_at }}</p>
+            {% for item in booking.tickets.all %}
+                <div style="border-top:1px solid var(--border);padding-top:12px">
+                    <strong>{{ item.ticket_type.event.title }}</strong>
+                    <p>{{ item.ticket_type.name }} · Quantity {{ item.quantity }} · ₹{{ item.price_at_booking }} each</p>
+                </div>
+            {% endfor %}
+        </article>
     {% empty %}
-
-        <p>You have not booked any events yet.</p>
-
+        <div class="empty-state"><h3>No bookings yet</h3><p>Your confirmed bookings will appear here.</p><a class="btn btn-primary" href="{% url 'home' %}">Explore events</a></div>
     {% endfor %}
-
-    <hr>
-
-    <a href="/">Back to Home</a>
-
-</body>
-</html>
+</section>
+{% endblock %}

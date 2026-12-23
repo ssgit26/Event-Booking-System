@@ -1,0 +1,10 @@
+{% extends 'events/base.html' %}
+{% block title %}{{ mode }} Event | EventHub{% endblock %}
+{% block content %}
+<section class="page-shell dashboard">
+    <div class="auth-card" style="width:min(760px,100%)">
+        <span class="eyebrow">Administration</span><h1>{{ mode }} event</h1>
+        <form class="form-grid" method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<div class="form-actions"><button class="btn btn-primary" type="submit">{{ mode }} event</button><a class="btn btn-secondary" href="{% url 'manage_events' %}">Cancel</a></div></form>
+    </div>
+</section>
+{% endblock %}

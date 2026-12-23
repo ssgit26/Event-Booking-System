@@ -1,75 +1,22 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Admin Dashboard</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f4f8;
-            text-align: center;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
-
-        .card {
-            display: inline-block;
-            background: white;
-            padding: 25px;
-            margin: 15px;
-            width: 200px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px #0002;
-        }
-
-        a {
-            display: inline-block;
-            background: #243b55;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-    </style>
-</head>
-
-<body>
-<div class="container">
-
-    <h1>Admin Dashboard</h1>
-    <h2>Welcome, {{ request.user.username }}!</h2>
-
-    <div class="card">
-        <h3>Manage Events</h3>
-        <p>Add and manage events.</p>
-        <a href="#">Manage</a>
+{% extends 'events/base.html' %}
+{% block title %}Admin Dashboard | EventHub{% endblock %}
+{% block content %}
+<section class="page-shell dashboard">
+    <div class="dashboard-header">
+        <div><span class="eyebrow">Administration</span><h1>Welcome, {{ request.user.username }}</h1></div>
     </div>
-
-    <div class="card">
-        <h3>Manage Categories</h3>
-        <p>Add and manage categories.</p>
-        <a href="#">Manage</a>
+    <div class="stat-grid">
+        <div class="stat-card"><span>Events</span><strong>{{ event_count|default:0 }}</strong></div>
+        <div class="stat-card"><span>Categories</span><strong>{{ category_count|default:0 }}</strong></div>
+        <div class="stat-card"><span>Bookings</span><strong>{{ booking_count|default:0 }}</strong></div>
+        <div class="stat-card"><span>Ticket types</span><strong>{{ ticket_count|default:0 }}</strong></div>
     </div>
-
-    <div class="card">
-        <h3>Manage Tickets</h3>
-        <p>Manage ticket types and availability.</p>
-        <a href="#">Manage</a>
+    <div class="section-heading" style="margin-top:32px"><div><span class="eyebrow">Management</span><h2>Quick actions</h2></div></div>
+    <div class="card-grid">
+        <a class="dash-card" href="{% url 'manage_events' %}"><h3>Manage Events</h3><p>Add, edit and remove events.</p><span class="text-link">Open →</span></a>
+        <a class="dash-card" href="{% url 'admin_categories' %}"><h3>Manage Categories</h3><p>Maintain event categories.</p><span class="text-link">Open →</span></a>
+        <a class="dash-card" href="{% url 'admin_tickets' %}"><h3>Manage Tickets</h3><p>Configure ticket inventory.</p><span class="text-link">Open →</span></a>
+        <a class="dash-card" href="{% url 'admin_bookings' %}"><h3>View Bookings</h3><p>Review customer bookings.</p><span class="text-link">Open →</span></a>
     </div>
-
-    <div class="card">
-        <h3>View Bookings</h3>
-        <p>View customer bookings.</p>
-        <a href="#">View</a>
-    </div>
-
-    <br><br>
-<a class="logout" href="{% url 'user_logout' %}">Logout</a>
-
-</div>
-</body>
-</html>p
+</section>
+{% endblock %}

@@ -17,6 +17,7 @@ class Event(models.Model):
     description = models.TextField()
     venue = models.CharField(max_length=200)
     date = models.DateTimeField()
+    image = models.ImageField(upload_to='event_images/', blank=True, null=True)
 
     def __str__(self):
         return self.title

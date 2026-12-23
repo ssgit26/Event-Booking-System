@@ -1,28 +1,22 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Booking Confirmation</title>
-</head>
-<body>
-
-    <h1>Booking Successful!</h1>
-
-    <h2>Ticket Details</h2>
-
-    <p>Event: {{ ticket.event.title }}</p>
-
-    <p>Ticket Type: {{ ticket.name }}</p>
-
-    <p>Number of Tickets: {{ quantity }}</p>
-
-    <p>Price per Ticket: ₹{{ ticket.price }}</p>
-
-    <h3>Total Amount: ₹{{ total }}</h3>
-
-    <p>Booking ID: {{ booking.booking_id }}</p>
-
-    <a href="/">Back to Home</a>
-
-</body>
-</html>
+{% extends 'events/base.html' %}
+{% block title %}Booking Confirmed | EventHub{% endblock %}
+{% block content %}
+<section class="page-shell dashboard">
+    <div class="detail-card" style="max-width:900px;margin:auto">
+        <span class="eyebrow">Confirmed</span>
+        <h1>Booking successful</h1>
+        <p><strong>Booking reference:</strong> {{ booking.booking_id }}</p>
+        <p><strong>Customer:</strong> {{ booking.user.username }} · <strong>Booked:</strong> {{ booking.booked_at }}</p>
+        <div class="table-wrap">
+            <table>
+                <tr><th>Event</th><th>Date</th><th>Venue</th><th>Ticket</th><th>Quantity</th><th>Price</th><th>Total</th></tr>
+                {% for item in booking_tickets %}
+                    <tr><td>{{ item.ticket_type.event.title }}</td><td>{{ item.ticket_type.event.date }}</td><td>{{ item.ticket_type.event.venue }}</td><td>{{ item.ticket_type.name }}</td><td>{{ item.quantity }}</td><td>₹{{ item.price_at_booking }}</td><td>₹{{ item.line_total }}</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+        <h2 style="margin-top:20px">Total: ₹{{ total }}</h2>
+        <div class="form-actions"><a class="btn btn-primary" href="{% url 'my_bookings' %}">My bookings</a><a class="btn btn-secondary" href="{% url 'home' %}">Return home</a></div>
+    </div>
+</section>
+{% endblock %}

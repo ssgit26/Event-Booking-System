@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Event placeholder">
+  <rect width="800" height="450" fill="#dfe6ee"/>
+  <circle cx="400" cy="190" r="72" fill="#243b55"/>
+  <path d="M300 360h200l-35-105H335z" fill="#243b55"/>
+  <text x="400" y="410" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#243b55">Event Image</text>
+</svg>

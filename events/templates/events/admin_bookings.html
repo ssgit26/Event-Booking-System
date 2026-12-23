@@ -1,0 +1,15 @@
+{% extends 'events/base.html' %}
+{% block title %}Bookings | EventHub{% endblock %}
+{% block content %}
+<section class="page-shell dashboard">
+    <div class="dashboard-header"><div><span class="eyebrow">Administration</span><h1>Bookings</h1></div></div>
+    {% for booking in bookings %}
+        <article class="panel" style="padding:22px;margin-bottom:18px">
+            <h2 style="overflow-wrap:anywhere">{{ booking.booking_id }}</h2>
+            <p>{{ booking.user.username }} · {{ booking.booked_at }}</p>
+            <div class="table-wrap"><table><tr><th>Event</th><th>Ticket</th><th>Quantity</th><th>Price</th></tr>{% for item in booking.tickets.all %}<tr><td>{{ item.ticket_type.event.title }}</td><td>{{ item.ticket_type.name }}</td><td>{{ item.quantity }}</td><td>₹{{ item.price_at_booking }}</td></tr>{% endfor %}</table></div>
+        </article>
+    {% empty %}<div class="empty-state"><h3>No bookings available</h3></div>{% endfor %}
+    <p><a class="text-link" href="{% url 'admin_dashboard' %}">← Back to dashboard</a></p>
+</section>
+{% endblock %}

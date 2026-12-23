@@ -1,27 +1,17 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Account</title>
-</head>
-<body>
-
-    <h1>Create Your Account</h1>
-
-    <form method="POST">
-        {% csrf_token %}
-
-        {{ form.as_p }}
-
-        <button type="submit">Register</button>
-    </form>
-
-    <p>
-        Already have an account?
-        <a href="{% url 'user_login' %}">Login here</a>
-    </p>
-
-    <a href="/">Back to Home</a>
-
-</body>
-</html>
+{% extends 'events/base.html' %}
+{% block title %}Create Account | EventHub{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-card">
+        <span class="eyebrow">Join EventHub</span>
+        <h1>Create your account</h1>
+        <form class="form-grid" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a class="text-link" href="{% url 'user_login' %}">Login</a></p>
+        <p><a href="{% url 'role_selection' %}">Back to role selection</a></p>
+    </div>
+</section>
+{% endblock %}

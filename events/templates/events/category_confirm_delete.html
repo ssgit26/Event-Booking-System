@@ -1,0 +1,3 @@
+{% extends 'events/base.html' %}
+{% block title %}Delete Category | EventHub{% endblock %}
+{% block content %}<section class="page-shell dashboard"><div class="auth-card"><h1>Delete category</h1>{% if protected %}<p class="message error">This category cannot be deleted because it has associated events.</p><a class="btn btn-secondary" href="{% url 'admin_categories' %}">Back</a>{% else %}<p>Delete <strong>{{ category.name }}</strong>?</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="btn btn-danger" type="submit">Confirm delete</button><a class="btn btn-secondary" href="{% url 'admin_categories' %}">Cancel</a></div></form>{% endif %}</div></section>{% endblock %}

@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}EventHub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'events/site.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+        <a class="brand" href="{% if user.is_authenticated %}{% if user.is_staff %}{% url 'admin_dashboard' %}{% else %}{% url 'home' %}{% endif %}{% else %}{% url 'role_selection' %}{% endif %}">
+            <span class="brand-mark">EH</span>
+            <span>EventHub</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
+        <div class="nav-links" id="primary-links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'home' %}">Events</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+                {% else %}
+                    <a href="{% url 'my_bookings' %}">My Bookings</a>
+                {% endif %}
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="nav-logout" type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'role_selection' %}">Home</a>
+                <a href="{% url 'user_login' %}">Login</a>
+                <a class="nav-cta" href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+{% if messages %}
+<div class="messages page-shell">
+    {% for message in messages %}
+        <div class="message {{ message.tags|default:'info' }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="page-shell footer-grid">
+        <div>
+            <strong>EventHub</strong>
+            <p>Discover and book memorable events.</p>
+        </div>
+        <div>
+            <strong>Explore</strong>
+            {% if user.is_authenticated %}<a href="{% url 'home' %}">Events</a>{% else %}<a href="{% url 'role_selection' %}">Home</a>{% endif %}
+        </div>
+    </div>
+</footer>
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+}
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
